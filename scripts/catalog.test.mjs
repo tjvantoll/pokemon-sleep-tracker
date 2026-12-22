@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { test } from 'node:test';
 import { parseBackup, serializeBackup } from '../app/lib/backup.mjs';
+import { resolveNavigation, serializeNavigation, navigationUrl } from '../app/lib/navigation.mjs';
 const catalog = JSON.parse(readFileSync(new URL('../app/data/catalog.json', import.meta.url)));
 const unique = ids => assert.equal(new Set(ids).size, ids.length);
 
@@ -82,4 +83,24 @@ test('Holiday styles are listed on both Greengrass islands and marked as event e
     assert.ok(encounters.every(e => e.eventId === 'holiday-2026'));
   }
   assert.deepEqual(holiday.filter(e => e.islandId === 'greengrass-ex' && e.styleId.startsWith('holiday-eevee:')).map(e => [e.styleId, e.rank]), [['holiday-eevee:1', 'Basic 1'], ['holiday-eevee:2', 'Basic 5']]);
+});
+
+
+test('navigation restores saved island preferences and shares only the tab in the URL', () => {
+  const islandIds = catalog.islands.map(i => i.id);
+  const saved = 'tab=missingdex&island=greengrass-ex';
+  assert.deepEqual(resolveNavigation('', '', islandIds), { tab: 'dex', island: 'greengrass' });
+  assert.deepEqual(resolveNavigation('', saved, islandIds), { tab: 'missingdex', island: 'greengrass-ex' });
+  assert.deepEqual(resolveNavigation('?tab=sleepdex&island=cyan', saved, islandIds), { tab: 'sleepdex', island: 'greengrass-ex' });
+  assert.deepEqual(resolveNavigation('?tab=dex', saved, islandIds), { tab: 'dex', island: 'greengrass-ex' });
+  assert.deepEqual(resolveNavigation('?tab=invalid&island=invalid', saved, islandIds), { tab: 'missingdex', island: 'greengrass-ex' });
+  assert.deepEqual(resolveNavigation('', 'tab=invalid&island=invalid', islandIds), { tab: 'dex', island: 'greengrass' });
+
+  assert.deepEqual(resolveNavigation('?tab=missingdex&island=cyan', '', islandIds), { tab: 'missingdex', island: 'greengrass' });
+
+  const selection = resolveNavigation('', saved, islandIds);
+  assert.equal(serializeNavigation(selection), saved);
+  assert.equal(navigationUrl('https://example.com/?ref=test#details', selection), 'https://example.com/?ref=test&tab=missingdex#details');
+  assert.equal(navigationUrl('https://example.com/?tab=missingdex&island=cyan', selection), 'https://example.com/?tab=missingdex');
+  assert.equal(navigationUrl('https://example.com/?tab=missingdex', { ...selection, island: 'cyan' }), 'https://example.com/?tab=missingdex');
 });

@@ -5,7 +5,8 @@ import { setStyles, toggleCaught, toggleStyle, useProgress, type Progress } from
 import { useCollectionFilters, type Completion, type SleepFilter } from '../lib/filters';
 import { PokemonIdentity, RankBadge, SleepBadge, StyleStars } from './PokemonCard';
 import { BackupControls } from './BackupControls';
-type View = 'Dex' | 'SleepDex' | 'MissingDex';
+import { useNavigation } from '../lib/useNavigation';
+const views = { dex: 'Dex', sleepdex: 'SleepDex', missingdex: 'MissingDex' } as const;
 const number = new Intl.NumberFormat('en-US');
 const matches = (name: string, search: string) => name.toLowerCase().includes(search.trim().toLowerCase());
 function ProgressBar({ count, total, label }: { count: number; total: number; label: string }) {
@@ -38,8 +39,7 @@ function Collection({ progress, dex }: { progress: Progress; dex: boolean }) {
     </tbody></table>{!rows.length && <p className="empty-state">No Pokémon match these filters.</p>}</div>
   </>;
 }
-function MissingDex({ progress }: { progress: Progress }) {
-  const [islandId, setIslandId] = useState(catalog.islands[0].id);
+function MissingDex({ progress, islandId, setIslandId }: { progress: Progress; islandId: string; setIslandId: (id: string) => void }) {
   const [sleep, setSleep] = useState<SleepType | 'all'>('all');
   const [search, setSearch] = useState('');
   const [sort, setSort] = useState('dex');
@@ -69,14 +69,15 @@ function MissingDex({ progress }: { progress: Progress }) {
   </>;
 }
 export default function Tracker() {
-  const [view, setView] = useState<View>('Dex');
+  const { tab, island, navigate } = useNavigation();
+  const view = views[tab];
   const progress = useProgress();
   const caughtCount = catalog.pokemon.filter(p => progress.caught[p.id]).length;
   const discoveredCount = catalog.styles.filter(s => progress.discovered[s.id]).length;
   return <main className="app-shell"><header className="app-header"><div className="brand-icon" aria-hidden="true">☾</div><div><h1>Pokémon Sleep Tracker</h1><p>Your collection and research progress</p></div><BackupControls progress={progress} /></header>
     <div className="overview"><ProgressBar label="Pokémon caught" count={caughtCount} total={catalog.pokemon.length} /><ProgressBar label="Sleep styles discovered" count={discoveredCount} total={catalog.styles.length} /></div>
-    <nav className="navigation" aria-label="Tracker views">{(['Dex','SleepDex','MissingDex'] as const).map(item => <button key={item} aria-current={view === item ? 'page' : undefined} onClick={() => setView(item)}>{item}</button>)}</nav>
-    <div className="view-panel">{view === 'MissingDex' ? <MissingDex progress={progress} /> : <Collection key={view} progress={progress} dex={view === 'Dex'} />}</div>
+    <nav className="navigation" aria-label="Tracker views">{(Object.keys(views) as (keyof typeof views)[]).map(item => <button key={item} aria-current={tab === item ? 'page' : undefined} onClick={() => navigate({ tab: item })}>{views[item]}</button>)}</nav>
+    <div className="view-panel">{view === 'MissingDex' ? <MissingDex progress={progress} islandId={island} setIslandId={id => navigate({ island: id })} /> : <Collection key={view} progress={progress} dex={view === 'Dex'} />}</div>
     <footer>Progress saved in this browser. <a href={catalog.sourceUrl} target="_blank" rel="noreferrer">Encounter data: Sleep Style Dex Plus+</a></footer>
   </main>;
 }

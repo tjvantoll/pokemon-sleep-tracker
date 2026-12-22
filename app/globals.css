@@ -144,3 +144,14 @@ th { background: #d9f2df; color: #215e38; font-weight: 750; }
 .rank-icon { width: 30px; height: 30px; object-fit: contain; flex: 0 0 30px; }
 
 .event-label { display: inline-block; margin-left: 8px; color: #397651; font-size: 0.75rem; font-weight: 600; }
+
+.sort-header { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; white-space: nowrap; vertical-align: middle; }
+.sort-header:hover { text-decoration: underline; }
+.sort-indicator { display: inline-flex; flex: 0 0 10px; height: 12px; flex-direction: column; align-items: center; justify-content: center; gap: 2px; opacity: .65; }
+.sort-indicator::before, .sort-indicator::after { content: ""; border-left: 4px solid transparent; border-right: 4px solid transparent; }
+.sort-indicator::before { border-bottom: 4px solid currentColor; }
+.sort-indicator::after { border-top: 4px solid currentColor; }
+.sort-indicator.ascending, .sort-indicator.descending { opacity: 1; }
+.sort-indicator.ascending::after, .sort-indicator.descending::before { display: none; }
+
+.power-estimate { color: #936922; white-space: nowrap; }

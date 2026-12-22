@@ -29,4 +29,6 @@ Open [localhost:3000](http://localhost:3000).
 
 This project was inspired by BANANATANKS' [Sleep Style Dex Plus+](https://docs.google.com/spreadsheets/d/1ovb4nHWebqPWDVDmG8OPh513f8DFu7KYI7LXDB3mTvc).
 
+Additional drowsy power data comes from the [RaenonX Pokémon Sleep Wiki](https://pks.raenonx.cc/en/sleepdex/lookup). Approximate or unsettled requirements are marked with ≈ in MissingDex.
+
 This is an unofficial fan project. Encounter data may lag behind new game releases.

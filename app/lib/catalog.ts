@@ -4,7 +4,7 @@ export type SleepType = 'Dozing' | 'Snoozing' | 'Slumbering';
 export interface Pokemon { id: string; name: string; type: string; sleepType: SleepType; icon?: string; iconSource?: string; spritePage?: string; spriteVariant?: number }
 export interface SleepStyle { id: string; pokemonId: string; stars: number; sleepType: SleepType; label?: string; icon?: string; iconSource?: string }
 export interface Island { id: string; name: string }
-export interface Encounter { islandId: string; styleId: string; rank: string; drowsyPower: number | null; eventId?: string }
+export interface Encounter { islandId: string; styleId: string; rank: string; drowsyPower: number | null; drowsyPowerEstimated?: boolean; eventId?: string }
 export interface ResearchEvent { id: string; name: string; sourceUrl: string }
 export interface Catalog { events: ResearchEvent[]; source: string; sourceUrl: string; pokemon: Pokemon[]; styles: SleepStyle[]; islands: Island[]; encounters: Encounter[] }
 export const catalog = data as Catalog;
@@ -46,5 +46,4 @@ export function collectionRows(dex: boolean): CollectionRow[] {
   });
 }
 export const encountersByIsland = new Map(catalog.islands.map(island => [island.id, catalog.encounters.filter(encounter => encounter.islandId === island.id)]));
-export const rankValue = (rank: string) => ['Basic', 'Great', 'Ultra', 'Master'].indexOf(rank.split(' ')[0]) * 100 + Number(rank.split(' ')[1]);
 export const styleName = (style: SleepStyle) => `${style.stars}★${style.label ? ` · ${style.label}` : ''}`;

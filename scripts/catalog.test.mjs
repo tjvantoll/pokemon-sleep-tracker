@@ -3,6 +3,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { test } from 'node:test';
 import { parseBackup, serializeBackup } from '../app/lib/backup.mjs';
 import { resolveNavigation, serializeNavigation, navigationUrl } from '../app/lib/navigation.mjs';
+import { encounterComparator } from '../app/lib/encounter-sort.mjs';
 const catalog = JSON.parse(readFileSync(new URL('../app/data/catalog.json', import.meta.url)));
 const unique = ids => assert.equal(new Set(ids).size, ids.length);
 
@@ -38,6 +39,7 @@ test('catalog identifiers and references are valid', () => {
     assert.ok(islands.has(encounter.islandId));
     assert.match(encounter.rank, /^(Basic|Great|Ultra|Master) \d+$/);
     assert.ok(encounter.drowsyPower === null || (Number.isInteger(encounter.drowsyPower) && encounter.drowsyPower > 0));
+    if (encounter.drowsyPowerEstimated) assert.ok(encounter.drowsyPower !== null);
   }
   unique(catalog.encounters.map(e => `${e.islandId}:${e.styleId}`));
 });
@@ -103,4 +105,52 @@ test('navigation restores saved island preferences and shares only the tab in th
   assert.equal(navigationUrl('https://example.com/?ref=test#details', selection), 'https://example.com/?ref=test&tab=missingdex#details');
   assert.equal(navigationUrl('https://example.com/?tab=missingdex&island=cyan', selection), 'https://example.com/?tab=missingdex');
   assert.equal(navigationUrl('https://example.com/?tab=missingdex', { ...selection, island: 'cyan' }), 'https://example.com/?tab=missingdex');
+});
+
+
+test('MissingDex sorts by numeric rank, drowsy power and catalog Pokédex order', () => {
+  const dexOrder = new Map(catalog.pokemon.map((p, index) => [p.id, index]));
+  const make = (pokemonId, stars, rank, drowsyPower) => ({ style: { pokemonId, stars, sleepType: catalog.pokemon.find(p => p.id === pokemonId).sleepType }, encounter: { rank, drowsyPower } });
+  const rows = [
+    make('holiday-eevee', 2, 'Basic 5', null),
+    make('001', 2, 'Great 1', 20),
+    make('mewtwo', 1, 'Master 10', 1000),
+    make('001', 1, 'Basic 2', 100),
+    make('025', 1, 'Ultra 1', 10),
+    make('133', 1, 'Master 2', 1000),
+  ];
+  const sorted = (sort, direction = 'ascending') => [...rows].sort(encounterComparator(sort, direction, dexOrder));
+  assert.deepEqual(sorted('dex').map(r => [r.style.pokemonId, r.style.stars]), [['001', 1], ['001', 2], ['025', 1], ['133', 1], ['holiday-eevee', 2], ['mewtwo', 1]]);
+  assert.deepEqual(sorted('rank').map(r => r.encounter.rank), ['Basic 2', 'Basic 5', 'Great 1', 'Ultra 1', 'Master 2', 'Master 10']);
+  assert.deepEqual(sorted('rank', 'descending').map(r => r.encounter.rank), ['Master 10', 'Master 2', 'Ultra 1', 'Great 1', 'Basic 5', 'Basic 2']);
+  assert.deepEqual(sorted('power').map(r => r.encounter.drowsyPower), [10, 20, 100, 1000, 1000, null]);
+  assert.deepEqual(sorted('power', 'descending').map(r => r.encounter.drowsyPower), [1000, 1000, 100, 20, 10, null]);
+});
+
+
+test('MissingDex sorts sleep types in tab order, with Pokédex order within each type', () => {
+  const dexOrder = new Map(catalog.pokemon.map((p, index) => [p.id, index]));
+  const styles = new Map(catalog.styles.map(s => [s.id, s]));
+  const rows = catalog.encounters.filter(e => e.islandId === 'greengrass').map(encounter => ({ encounter, style: styles.get(encounter.styleId) }));
+  const sorted = direction => [...rows].sort(encounterComparator('sleep', direction, dexOrder));
+  for (const [direction, expected] of [['ascending', ['Dozing', 'Snoozing', 'Slumbering']], ['descending', ['Slumbering', 'Snoozing', 'Dozing']]]) {
+    const result = sorted(direction);
+    assert.deepEqual([...new Set(result.map(r => r.style.sleepType))], expected);
+    for (let i = 1; i < result.length; i++) {
+      const a = result[i - 1].style, b = result[i].style;
+      if (a.sleepType === b.sleepType) assert.ok(dexOrder.get(a.pokemonId) <= dexOrder.get(b.pokemonId));
+    }
+  }
+});
+
+
+test('RaenonX drowsy power values distinguish verified requirements from estimates', () => {
+  const get = (islandId, styleId) => catalog.encounters.find(e => e.islandId === islandId && e.styleId === styleId);
+  assert.equal(get('greengrass', '872:1').drowsyPower, 2090000);
+  assert.equal(get('snowdrop', '873:3').drowsyPower, 205884000);
+  assert.equal(get('greengrass-ex', 'holiday-eevee:2').drowsyPower, 30060000);
+  assert.equal(get('greengrass-ex', 'holiday-eevee:2').drowsyPowerEstimated, true);
+  assert.equal(get('snowdrop', '873:4').drowsyPowerEstimated, true);
+  assert.ok(!get('greengrass', '872:1').drowsyPowerEstimated);
+  assert.deepEqual(catalog.encounters.filter(e => e.drowsyPower === null).map(e => [e.islandId, e.styleId]), [['greengrass-ex', '873:4']]);
 });

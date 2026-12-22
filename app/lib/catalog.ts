@@ -4,8 +4,9 @@ export type SleepType = 'Dozing' | 'Snoozing' | 'Slumbering';
 export interface Pokemon { id: string; name: string; type: string; sleepType: SleepType; icon?: string; iconSource?: string; spritePage?: string; spriteVariant?: number }
 export interface SleepStyle { id: string; pokemonId: string; stars: number; sleepType: SleepType; label?: string; icon?: string; iconSource?: string }
 export interface Island { id: string; name: string }
-export interface Encounter { islandId: string; styleId: string; rank: string; drowsyPower: number | null }
-export interface Catalog { source: string; sourceUrl: string; pokemon: Pokemon[]; styles: SleepStyle[]; islands: Island[]; encounters: Encounter[] }
+export interface Encounter { islandId: string; styleId: string; rank: string; drowsyPower: number | null; eventId?: string }
+export interface ResearchEvent { id: string; name: string; sourceUrl: string }
+export interface Catalog { events: ResearchEvent[]; source: string; sourceUrl: string; pokemon: Pokemon[]; styles: SleepStyle[]; islands: Island[]; encounters: Encounter[] }
 export const catalog = data as Catalog;
 export const pokemonById = new Map(catalog.pokemon.map(pokemon => [pokemon.id, pokemon]));
 // The source catalog is ordered by National Pokédex number, with alternate forms grouped together.

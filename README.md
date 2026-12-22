@@ -14,6 +14,8 @@ See your overall collection and sleep style completion progress at a glance. Dis
 
 Your progress and collection filter preferences are saved in your browser. No account is required, and progress is not shared across devices.
 
+Use **Export progress** to save a JSON backup, and **Import progress** to restore it or transfer your collection to a different browser or device.
+
 ## Run locally
 
 ```sh

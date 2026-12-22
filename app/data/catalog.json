@@ -1,6 +1,9 @@
 {
-  "source": "Sleep Style Dex Plus+ v4.3.0 (early access), BANANATANKS, last modified 2026-12-14; Dec 21 arrivals and ranks verified against Pokémon Sleep official news and Serebii (2026-12-22)",
+  "source": "Sleep Style Dex Plus+ v4.3.0 (early access), BANANATANKS, last modified 2026-12-14; Dec 21 arrivals and ranks verified against Pokémon Sleep official news and Serebii (2026-12-22); Holiday 2026 availability from official event news, ranks from poke_sleep wikiwiki, and regular-area DPR from PokéSleep Super Wiki",
   "sourceUrl": "https://docs.google.com/spreadsheets/d/1ovb4nHWebqPWDVDmG8OPh513f8DFu7KYI7LXDB3mTvc/edit",
+  "events": [
+    {"id":"holiday-2026","name":"Holiday 2026","sourceUrl":"https://www.pokemonsleep.net/en/news/343734363633303739343036323036393830/"}
+  ],
   "pokemon": [
     {"id":"001","name":"Bulbasaur","type":"Grass","sleepType":"Dozing","icon":"/icons/001.png"},
     {"id":"002","name":"Ivysaur","type":"Grass","sleepType":"Dozing","icon":"/icons/002.png"},
@@ -4145,6 +4148,22 @@
     {"islandId":"greengrass-ex","styleId":"873:3","rank":"Master 11","drowsyPower":null},
     {"islandId":"greengrass","styleId":"873:4","rank":"Master 13","drowsyPower":null},
     {"islandId":"snowdrop","styleId":"873:4","rank":"Master 8","drowsyPower":null},
-    {"islandId":"greengrass-ex","styleId":"873:4","rank":"Master 12","drowsyPower":null}
+    {"islandId":"greengrass-ex","styleId":"873:4","rank":"Master 12","drowsyPower":null},
+    {"islandId":"greengrass","styleId":"holiday-pikachu:1","rank":"Basic 3","drowsyPower":76000,"eventId":"holiday-2026"},
+    {"islandId":"greengrass","styleId":"holiday-pikachu:2","rank":"Great 2","drowsyPower":2280000,"eventId":"holiday-2026"},
+    {"islandId":"greengrass-ex","styleId":"holiday-pikachu:1","rank":"Basic 1","drowsyPower":null,"eventId":"holiday-2026"},
+    {"islandId":"greengrass-ex","styleId":"holiday-pikachu:2","rank":"Basic 5","drowsyPower":null,"eventId":"holiday-2026"},
+    {"islandId":"greengrass","styleId":"holiday-eevee:1","rank":"Basic 3","drowsyPower":760000,"eventId":"holiday-2026"},
+    {"islandId":"greengrass","styleId":"holiday-eevee:2","rank":"Great 2","drowsyPower":6574000,"eventId":"holiday-2026"},
+    {"islandId":"greengrass-ex","styleId":"holiday-eevee:1","rank":"Basic 1","drowsyPower":null,"eventId":"holiday-2026"},
+    {"islandId":"greengrass-ex","styleId":"holiday-eevee:2","rank":"Basic 5","drowsyPower":null,"eventId":"holiday-2026"},
+    {"islandId":"greengrass","styleId":"holiday-spheal:1","rank":"Basic 3","drowsyPower":760000,"eventId":"holiday-2026"},
+    {"islandId":"greengrass","styleId":"holiday-spheal:2","rank":"Great 2","drowsyPower":6574000,"eventId":"holiday-2026"},
+    {"islandId":"greengrass-ex","styleId":"holiday-spheal:1","rank":"Basic 1","drowsyPower":null,"eventId":"holiday-2026"},
+    {"islandId":"greengrass-ex","styleId":"holiday-spheal:2","rank":"Basic 5","drowsyPower":null,"eventId":"holiday-2026"},
+    {"islandId":"greengrass","styleId":"holiday-riolu:1","rank":"Basic 3","drowsyPower":null,"eventId":"holiday-2026"},
+    {"islandId":"greengrass","styleId":"holiday-riolu:2","rank":"Great 2","drowsyPower":null,"eventId":"holiday-2026"},
+    {"islandId":"greengrass-ex","styleId":"holiday-riolu:1","rank":"Basic 1","drowsyPower":null,"eventId":"holiday-2026"},
+    {"islandId":"greengrass-ex","styleId":"holiday-riolu:2","rank":"Great 2","drowsyPower":null,"eventId":"holiday-2026"}
   ]
 }

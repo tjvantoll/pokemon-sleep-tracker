@@ -58,8 +58,14 @@ function update(transform: (progress: Progress) => Progress) {
     storageFailed = false;
   } catch { storageFailed = true; }
   listeners.forEach(listener => listener());
+  return !storageFailed;
 }
 export function useProgress() { return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot); }
+export function replaceProgress(progress: Progress) {
+  const discovered = { ...progress.discovered };
+  if (empathyIds.some(id => discovered[id])) for (const id of empathyIds) discovered[id] = true;
+  return update(() => ({ caught: { ...progress.caught }, discovered }));
+}
 export function toggleCaught(id: string) {
   update(p => ({ ...p, caught: { ...p.caught, [id]: !p.caught[id] } }));
 }

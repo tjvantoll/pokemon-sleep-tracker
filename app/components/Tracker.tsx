@@ -1,0 +1,82 @@
+'use client';
+import { useMemo, useState } from 'react';
+import { catalog, collectionRows, encountersByIsland, pokemonById, pokemonDexOrder, rankValue, sleepTypes, styleById, styleName, type SleepType } from '../lib/catalog';
+import { setStyles, toggleCaught, toggleStyle, useProgress, type Progress } from '../lib/progress';
+import { useCollectionFilters, type Completion, type SleepFilter } from '../lib/filters';
+import { PokemonIdentity, RankBadge, SleepBadge, StyleStars } from './PokemonCard';
+
+type View = 'Dex' | 'SleepDex' | 'MissingDex';
+const number = new Intl.NumberFormat('en-US');
+const matches = (name: string, search: string) => name.toLowerCase().includes(search.trim().toLowerCase());
+function ProgressBar({ count, total, label }: { count: number; total: number; label: string }) {
+  return <div className="progress-summary"><div className="progress-label"><span>{label}</span><strong>{number.format(count)} <span>/ {number.format(total)}</span></strong></div><progress value={count} max={total || 1} aria-label={label} /><small>{(total ? count / total * 100 : 0).toFixed(1)}% complete</small></div>;
+}
+function Filters({ search, setSearch, sleep, setSleep, completion, setCompletion, dex = false }: { search: string; setSearch: (v: string) => void; sleep: SleepFilter; setSleep: (v: SleepFilter) => void; completion: Completion; setCompletion: (v: Completion) => void; dex?: boolean }) {
+  return <div className="filters">
+    <label className="search-field"><span>Search Pokémon</span><input type="search" value={search} onChange={e => setSearch(e.target.value)} placeholder="Search by name…" /></label>
+    <label><span>Sleep type</span><select value={sleep} onChange={e => setSleep(e.target.value as SleepFilter)}><option value="all">All types</option>{sleepTypes.map(type => <option key={type}>{type}</option>)}</select></label>
+    <label><span>Progress</span><select value={completion} onChange={e => setCompletion(e.target.value as Completion)}><option value="all">All Pokémon</option><option value="missing">{dex ? 'Not caught' : 'Incomplete'}</option><option value="complete">{dex ? 'Caught' : 'Complete'}</option></select></label>
+  </div>;
+}
+function Collection({ progress, dex }: { progress: Progress; dex: boolean }) {
+  const [search, setSearch] = useState('');
+  const { sleep, setSleep, completion, setCompletion } = useCollectionFilters(dex ? 'Dex' : 'SleepDex');
+  const rows = collectionRows(dex).filter(({ pokemon, styles }) => {
+    const complete = dex ? !!progress.caught[pokemon.id] : styles.every(style => progress.discovered[style.id]);
+    return matches(`${pokemon.name} ${styles.map(style => style.label ?? '').join(' ')}`, search) && (sleep === 'all' || pokemon.sleepType === sleep) && (completion === 'all' || (completion === 'complete' ? complete : !complete));
+  });
+  return <>
+    <div className="section-heading"><div><h2>{dex ? 'Pokémon collection' : 'Sleep Style Dex'}</h2><p>{dex ? 'Mark every Pokémon you have obtained.' : 'Record each sleep style you have discovered.'}</p></div><span className="result-count">{new Set(rows.map(row => row.pokemon.id)).size} Pokémon</span></div>
+    <Filters {...{search, setSearch, sleep, setSleep, completion, setCompletion, dex}} />
+    <div className="table-wrap"><table className={`collection-table ${dex ? 'dex-table' : 'sleepdex-table'}`}><thead><tr><th>Pokémon</th>{dex ? <th>Sleep type</th> : <><th>Sleep styles</th><th>Progress</th><th>Sleep type</th></>}<th>{dex ? 'Caught' : 'All styles'}</th></tr></thead><tbody>
+    {rows.map(({ key, pokemon, styles, transformed }) => {
+      const count = styles.filter(style => progress.discovered[style.id]).length;
+      return <tr key={key}><td><PokemonIdentity pokemon={pokemon} /></td>
+        {!dex && <><td><div className="style-buttons">{styles.map(style => <button key={style.id} type="button" aria-pressed={!!progress.discovered[style.id]} aria-label={`${pokemon.name} ${styleName(style)}`} className={`style-button ${progress.discovered[style.id] ? 'selected' : ''}`} onClick={() => toggleStyle(style.id)}><StyleStars style={style} showLabel={!transformed} /></button>)}</div></td><td className="numeric">{count}/{styles.length}</td></>}
+        <td><SleepBadge type={pokemon.sleepType} /></td><td className="check-cell"><input type="checkbox" aria-label={dex ? `${pokemon.name} caught` : `All ${pokemon.name} styles`} checked={dex ? !!progress.caught[pokemon.id] : count === styles.length} onChange={() => dex ? toggleCaught(pokemon.id) : setStyles(styles.map(s => s.id), count !== styles.length)} /></td></tr>;
+    })}
+    </tbody></table>{!rows.length && <p className="empty-state">No Pokémon match these filters.</p>}</div>
+  </>;
+}
+function MissingDex({ progress }: { progress: Progress }) {
+  const [islandId, setIslandId] = useState(catalog.islands[0].id);
+  const [sleep, setSleep] = useState<SleepType | 'all'>('all');
+  const [search, setSearch] = useState('');
+  const [sort, setSort] = useState('dex');
+  const summaries = useMemo(() => catalog.islands.map(island => {
+    const available = encountersByIsland.get(island.id) ?? [];
+    const missing = available.filter(e => !progress.discovered[e.styleId]);
+    const counts = sleepTypes.map(type => missing.filter(e => styleById.get(e.styleId)?.sleepType === type).length);
+    return { island, counts, total: missing.length, available: available.length, discovered: available.filter(e => progress.discovered[e.styleId]).length };
+  }), [progress]);
+  const selected = summaries.find(s => s.island.id === islandId)!;
+  const rows = (encountersByIsland.get(islandId) ?? []).flatMap(encounter => {
+    const style = styleById.get(encounter.styleId)!;
+    const pokemon = pokemonById.get(style.pokemonId)!;
+    if (progress.discovered[style.id] || (sleep !== 'all' && style.sleepType !== sleep) || !matches(`${pokemon.name} ${style.label ?? ''}`, search)) return [];
+    return [{ encounter, style, pokemon }];
+  }).sort((a, b) => sort === 'power' ? (a.encounter.drowsyPower ?? Infinity) - (b.encounter.drowsyPower ?? Infinity) : sort === 'rank' ? rankValue(a.encounter.rank) - rankValue(b.encounter.rank) || (a.encounter.drowsyPower ?? Infinity) - (b.encounter.drowsyPower ?? Infinity) : sort === 'name' ? a.pokemon.name.localeCompare(b.pokemon.name) || a.style.stars - b.style.stars : pokemonDexOrder.get(a.pokemon.id)! - pokemonDexOrder.get(b.pokemon.id)! || a.style.stars - b.style.stars);
+  return <>
+    <div className="section-heading"><div><h2>Where to research next</h2><p>Compare missing styles across every research area.</p></div></div>
+    <div className="table-wrap"><table className="island-table"><thead><tr><th>Research area</th>{sleepTypes.map(type => <th key={type}><SleepBadge type={type} /></th>)}<th>Total missing</th></tr></thead><tbody>
+      {summaries.map(({ island, counts, total }) => <tr key={island.id} className={island.id === islandId ? 'active-island' : ''} onClick={() => { if (island.id !== islandId) { setIslandId(island.id); setSleep('all'); } }}><td><button type="button" className="island-button" aria-pressed={island.id === islandId} aria-controls="island-detail">{island.name}</button></td>{counts.map((n, i) => <td key={i}>{n}</td>)}<td><strong>{total}</strong></td></tr>)}
+    </tbody></table></div>
+    <section className="island-detail" id="island-detail"><div className="section-heading"><div><h2>{selected.island.name}</h2><p>{selected.discovered} of {selected.available} available styles discovered</p></div><span className="result-count">{selected.total} missing</span></div>
+    <div className="sleep-tabs" role="group" aria-label="Filter by sleep type">{(['all', ...sleepTypes] as const).map((type, i) => <button key={type} className={sleep === type ? 'active' : ''} aria-pressed={sleep === type} onClick={() => setSleep(type)}>{type === 'all' ? 'All types' : type}<span>{i === 0 ? selected.total : selected.counts[i-1]}</span></button>)}</div>
+    <div className="filters"><label className="search-field"><span>Search Pokémon</span><input type="search" value={search} onChange={e => setSearch(e.target.value)} placeholder="Search by name…" /></label><label><span>Sort by</span><select value={sort} onChange={e => setSort(e.target.value)}><option value="dex">Pokédex number</option><option value="power">Drowsy power</option><option value="rank">Snorlax rank</option><option value="name">Pokémon name</option></select></label></div>
+    <div className="table-wrap"><table className="encounter-table"><thead><tr><th>Pokémon</th><th>Sleep style</th><th>Snorlax rank</th><th className="power-cell">Drowsy power</th><th>Sleep type</th><th>Discovered</th></tr></thead><tbody>{rows.map(({ encounter, style, pokemon }) => <tr key={style.id}><td><PokemonIdentity pokemon={pokemon} /></td><td className="style-name"><StyleStars style={style} /></td><td><RankBadge rank={encounter.rank} /></td><td className="numeric power-cell">{encounter.drowsyPower === null ? <span title="Drowsy power not verified">—</span> : number.format(encounter.drowsyPower)}</td><td><SleepBadge type={style.sleepType} /></td><td className="check-cell"><input type="checkbox" aria-label={`Mark ${pokemon.name} ${styleName(style)} discovered`} checked={false} onChange={() => toggleStyle(style.id)} /></td></tr>)}</tbody></table>{!rows.length && <p className="empty-state">No missing styles match your filters.</p>}</div>
+    </section>
+  </>;
+}
+export default function Tracker() {
+  const [view, setView] = useState<View>('Dex');
+  const progress = useProgress();
+  const caughtCount = catalog.pokemon.filter(p => progress.caught[p.id]).length;
+  const discoveredCount = catalog.styles.filter(s => progress.discovered[s.id]).length;
+  return <main className="app-shell"><header className="app-header"><div className="brand-icon" aria-hidden="true">☾</div><div><h1>Pokémon Sleep Tracker</h1><p>Your collection and research progress</p></div></header>
+    <div className="overview"><ProgressBar label="Pokémon caught" count={caughtCount} total={catalog.pokemon.length} /><ProgressBar label="Sleep styles discovered" count={discoveredCount} total={catalog.styles.length} /></div>
+    <nav className="navigation" aria-label="Tracker views">{(['Dex','SleepDex','MissingDex'] as const).map(item => <button key={item} aria-current={view === item ? 'page' : undefined} onClick={() => setView(item)}>{item}</button>)}</nav>
+    <div className="view-panel">{view === 'MissingDex' ? <MissingDex progress={progress} /> : <Collection key={view} progress={progress} dex={view === 'Dex'} />}</div>
+    <footer>Progress saved in this browser. <a href={catalog.sourceUrl} target="_blank" rel="noreferrer">Encounter data: Sleep Style Dex Plus+</a></footer>
+  </main>;
+}

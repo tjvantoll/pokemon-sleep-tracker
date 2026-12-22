@@ -1,0 +1,1173 @@
+{
+  "pokemon": [
+    {
+      "id": "001",
+      "name": "Bulbasaur",
+      "type": "Grass",
+      "sleepType": "Dozing",
+      "specialty": "Ingredients"
+    },
+    {
+      "id": "002",
+      "name": "Ivysaur",
+      "type": "Grass",
+      "sleepType": "Dozing",
+      "specialty": "Ingredients"
+    },
+    {
+      "id": "003",
+      "name": "Venusaur",
+      "type": "Grass",
+      "sleepType": "Dozing",
+      "specialty": "Ingredients"
+    },
+    {
+      "id": "004",
+      "name": "Charmander",
+      "type": "Fire",
+      "sleepType": "Snoozing",
+      "specialty": "Ingredients"
+    },
+    {
+      "id": "005",
+      "name": "Charmeleon",
+      "type": "Fire",
+      "sleepType": "Snoozing",
+      "specialty": "Ingredients"
+    },
+    {
+      "id": "006",
+      "name": "Charizard",
+      "type": "Fire",
+      "sleepType": "Snoozing",
+      "specialty": "Ingredients"
+    },
+    {
+      "id": "007",
+      "name": "Squirtle",
+      "type": "Water",
+      "sleepType": "Slumbering",
+      "specialty": "Ingredients"
+    },
+    {
+      "id": "008",
+      "name": "Wartortle",
+      "type": "Water",
+      "sleepType": "Slumbering",
+      "specialty": "Ingredients"
+    },
+    {
+      "id": "009",
+      "name": "Blastoise",
+      "type": "Water",
+      "sleepType": "Slumbering",
+      "specialty": "Ingredients"
+    },
+    {
+      "id": "010",
+      "name": "Caterpie",
+      "type": "Bug",
+      "sleepType": "Dozing",
+      "specialty": "Berries"
+    },
+    {
+      "id": "011",
+      "name": "Metapod",
+      "type": "Bug",
+      "sleepType": "Dozing",
+      "specialty": "Berries"
+    },
+    {
+      "id": "012",
+      "name": "Butterfree",
+      "type": "Bug",
+      "sleepType": "Dozing",
+      "specialty": "Berries"
+    },
+    {
+      "id": "019",
+      "name": "Rattata",
+      "type": "Normal",
+      "sleepType": "Snoozing",
+      "specialty": "Berries"
+    },
+    {
+      "id": "020",
+      "name": "Raticate",
+      "type": "Normal",
+      "sleepType": "Snoozing",
+      "specialty": "Berries"
+    },
+    {
+      "id": "023",
+      "name": "Ekans",
+      "type": "Poison",
+      "sleepType": "Dozing",
+      "specialty": "Berries"
+    },
+    {
+      "id": "024",
+      "name": "Arbok",
+      "type": "Poison",
+      "sleepType": "Dozing",
+      "specialty": "Berries"
+    },
+    {
+      "id": "025",
+      "name": "Pikachu",
+      "type": "Electric",
+      "sleepType": "Snoozing",
+      "specialty": "Berries"
+    },
+    {
+      "id": "026",
+      "name": "Raichu",
+      "type": "Electric",
+      "sleepType": "Snoozing",
+      "specialty": "Berries"
+    },
+    {
+      "id": "035",
+      "name": "Clefairy",
+      "type": "Fairy",
+      "sleepType": "Snoozing",
+      "specialty": "Berries"
+    },
+    {
+      "id": "036",
+      "name": "Clefable",
+      "type": "Fairy",
+      "sleepType": "Snoozing",
+      "specialty": "Berries"
+    },
+    {
+      "id": "037",
+      "name": "Vulpix",
+      "type": "Fire",
+      "sleepType": "Snoozing",
+      "specialty": "Berries"
+    },
+    {
+      "id": "037-alolanvulpix",
+      "name": "Alolan Vulpix",
+      "type": "Ice",
+      "sleepType": "Slumbering",
+      "specialty": "Berries"
+    },
+    {
+      "id": "038",
+      "name": "Ninetales",
+      "type": "Fire",
+      "sleepType": "Snoozing",
+      "specialty": "Berries"
+    },
+    {
+      "id": "038-alolanninetales",
+      "name": "Alolan Ninetales",
+      "type": "Ice",
+      "sleepType": "Slumbering",
+      "specialty": "Berries"
+    },
+    {
+      "id": "039",
+      "name": "Jigglypuff",
+      "type": "Fairy",
+      "sleepType": "Snoozing",
+      "specialty": "Skills"
+    },
+    {
+      "id": "040",
+      "name": "Wigglytuff",
+      "type": "Fairy",
+      "sleepType": "Snoozing",
+      "specialty": "Skills"
+    },
+    {
+      "id": "050",
+      "name": "Diglett",
+      "type": "Ground",
+      "sleepType": "Snoozing",
+      "specialty": "Ingredients"
+    },
+    {
+      "id": "051",
+      "name": "Dugtrio",
+      "type": "Ground",
+      "sleepType": "Snoozing",
+      "specialty": "Ingredients"
+    },
+    {
+      "id": "052",
+      "name": "Meowth",
+      "type": "Normal",
+      "sleepType": "Snoozing",
+      "specialty": "Skills"
+    },
+    {
+      "id": "053",
+      "name": "Persian",
+      "type": "Normal",
+      "sleepType": "Snoozing",
+      "specialty": "Skills"
+    },
+    {
+      "id": "054",
+      "name": "Psyduck",
+      "type": "Water",
+      "sleepType": "Dozing",
+      "specialty": "Skills"
+    },
+    {
+      "id": "055",
+      "name": "Golduck",
+      "type": "Water",
+      "sleepType": "Slumbering",
+      "specialty": "Skills"
+    },
+    {
+      "id": "056",
+      "name": "Mankey",
+      "type": "Fighting",
+      "sleepType": "Dozing",
+      "specialty": "Berries"
+    },
+    {
+      "id": "057",
+      "name": "Primeape",
+      "type": "Fighting",
+      "sleepType": "Dozing",
+      "specialty": "Berries"
+    },
+    {
+      "id": "058",
+      "name": "Growlithe",
+      "type": "Fire",
+      "sleepType": "Snoozing",
+      "specialty": "Skills"
+    },
+    {
+      "id": "059",
+      "name": "Arcanine",
+      "type": "Fire",
+      "sleepType": "Snoozing",
+      "specialty": "Skills"
+    },
+    {
+      "id": "069",
+      "name": "Bellsprout",
+      "type": "Grass",
+      "sleepType": "Dozing",
+      "specialty": "Ingredients"
+    },
+    {
+      "id": "070",
+      "name": "Weepinbell",
+      "type": "Grass",
+      "sleepType": "Dozing",
+      "specialty": "Ingredients"
+    },
+    {
+      "id": "071",
+      "name": "Victreebel",
+      "type": "Grass",
+      "sleepType": "Dozing",
+      "specialty": "Ingredients"
+    },
+    {
+      "id": "074",
+      "name": "Geodude",
+      "type": "Rock",
+      "sleepType": "Slumbering",
+      "specialty": "Ingredients"
+    },
+    {
+      "id": "075",
+      "name": "Graveler",
+      "type": "Rock",
+      "sleepType": "Slumbering",
+      "specialty": "Ingredients"
+    },
+    {
+      "id": "076",
+      "name": "Golem",
+      "type": "Rock",
+      "sleepType": "Slumbering",
+      "specialty": "Ingredients"
+    },
+    {
+      "id": "079",
+      "name": "Slowpoke",
+      "type": "Water",
+      "sleepType": "Snoozing",
+      "specialty": "Skills"
+    },
+    {
+      "id": "080",
+      "name": "Slowbro",
+      "type": "Water",
+      "sleepType": "Snoozing",
+      "specialty": "Skills"
+    },
+    {
+      "id": "081",
+      "name": "Magnemite",
+      "type": "Steel",
+      "sleepType": "Slumbering",
+      "specialty": "Skills"
+    },
+    {
+      "id": "082",
+      "name": "Magneton",
+      "type": "Steel",
+      "sleepType": "Slumbering",
+      "specialty": "Skills"
+    },
+    {
+      "id": "084",
+      "name": "Doduo",
+      "type": "Flying",
+      "sleepType": "Slumbering",
+      "specialty": "Berries"
+    },
+    {
+      "id": "085",
+      "name": "Dodrio",
+      "type": "Flying",
+      "sleepType": "Slumbering",
+      "specialty": "Berries"
+    },
+    {
+      "id": "092",
+      "name": "Gastly",
+      "type": "Ghost",
+      "sleepType": "Dozing",
+      "specialty": "Ingredients"
+    },
+    {
+      "id": "093",
+      "name": "Haunter",
+      "type": "Ghost",
+      "sleepType": "Dozing",
+      "specialty": "Ingredients"
+    },
+    {
+      "id": "094",
+      "name": "Gengar",
+      "type": "Ghost",
+      "sleepType": "Dozing",
+      "specialty": "Ingredients"
+    },
+    {
+      "id": "095",
+      "name": "Onix",
+      "type": "Rock",
+      "sleepType": "Slumbering",
+      "specialty": "Berries"
+    },
+    {
+      "id": "104",
+      "name": "Cubone",
+      "type": "Ground",
+      "sleepType": "Slumbering",
+      "specialty": "Berries"
+    },
+    {
+      "id": "105",
+      "name": "Marowak",
+      "type": "Ground",
+      "sleepType": "Slumbering",
+      "specialty": "Berries"
+    },
+    {
+      "id": "115",
+      "name": "Kangaskhan",
+      "type": "Normal",
+      "sleepType": "Snoozing",
+      "specialty": "Ingredients"
+    },
+    {
+      "id": "122",
+      "name": "Mr. Mime",
+      "type": "Psychic",
+      "sleepType": "Snoozing",
+      "specialty": "Ingredients"
+    },
+    {
+      "id": "127",
+      "name": "Pinsir",
+      "type": "Bug",
+      "sleepType": "Dozing",
+      "specialty": "Ingredients"
+    },
+    {
+      "id": "132",
+      "name": "Ditto",
+      "type": "Normal",
+      "sleepType": "Snoozing",
+      "specialty": "Ingredients"
+    },
+    {
+      "id": "133",
+      "name": "Eevee",
+      "type": "Normal",
+      "sleepType": "Snoozing",
+      "specialty": "Skills"
+    },
+    {
+      "id": "134",
+      "name": "Vaporeon",
+      "type": "Water",
+      "sleepType": "Slumbering",
+      "specialty": "Skills"
+    },
+    {
+      "id": "135",
+      "name": "Jolteon",
+      "type": "Electric",
+      "sleepType": "Snoozing",
+      "specialty": "Skills"
+    },
+    {
+      "id": "136",
+      "name": "Flareon",
+      "type": "Fire",
+      "sleepType": "Snoozing",
+      "specialty": "Skills"
+    },
+    {
+      "id": "147",
+      "name": "Dratini",
+      "type": "Dragon",
+      "sleepType": "Dozing",
+      "specialty": "Ingredients"
+    },
+    {
+      "id": "148",
+      "name": "Dragonair",
+      "type": "Dragon",
+      "sleepType": "Dozing",
+      "specialty": "Ingredients"
+    },
+    {
+      "id": "149",
+      "name": "Dragonite",
+      "type": "Dragon",
+      "sleepType": "Dozing",
+      "specialty": "Ingredients"
+    },
+    {
+      "id": "152",
+      "name": "Chikorita",
+      "type": "Grass",
+      "sleepType": "Dozing",
+      "specialty": "Berries"
+    },
+    {
+      "id": "153",
+      "name": "Bayleef",
+      "type": "Grass",
+      "sleepType": "Dozing",
+      "specialty": "Berries"
+    },
+    {
+      "id": "154",
+      "name": "Meganium",
+      "type": "Grass",
+      "sleepType": "Dozing",
+      "specialty": "Berries"
+    },
+    {
+      "id": "155",
+      "name": "Cyndaquil",
+      "type": "Fire",
+      "sleepType": "Snoozing",
+      "specialty": "Berries"
+    },
+    {
+      "id": "156",
+      "name": "Quilava",
+      "type": "Fire",
+      "sleepType": "Snoozing",
+      "specialty": "Berries"
+    },
+    {
+      "id": "157",
+      "name": "Typhlosion",
+      "type": "Fire",
+      "sleepType": "Snoozing",
+      "specialty": "Berries"
+    },
+    {
+      "id": "158",
+      "name": "Totodile",
+      "type": "Water",
+      "sleepType": "Slumbering",
+      "specialty": "Berries"
+    },
+    {
+      "id": "159",
+      "name": "Croconaw",
+      "type": "Water",
+      "sleepType": "Slumbering",
+      "specialty": "Berries"
+    },
+    {
+      "id": "160",
+      "name": "Feraligatr",
+      "type": "Water",
+      "sleepType": "Slumbering",
+      "specialty": "Berries"
+    },
+    {
+      "id": "172",
+      "name": "Pichu",
+      "type": "Electric",
+      "sleepType": "Slumbering",
+      "specialty": "Berries"
+    },
+    {
+      "id": "173",
+      "name": "Cleffa",
+      "type": "Fairy",
+      "sleepType": "Slumbering",
+      "specialty": "Berries"
+    },
+    {
+      "id": "174",
+      "name": "Igglybuff",
+      "type": "Fairy",
+      "sleepType": "Slumbering",
+      "specialty": "Skills"
+    },
+    {
+      "id": "175",
+      "name": "Togepi",
+      "type": "Fairy",
+      "sleepType": "Slumbering",
+      "specialty": "Skills"
+    },
+    {
+      "id": "176",
+      "name": "Togetic",
+      "type": "Fairy",
+      "sleepType": "Snoozing",
+      "specialty": "Skills"
+    },
+    {
+      "id": "179",
+      "name": "Mareep",
+      "type": "Electric",
+      "sleepType": "Snoozing",
+      "specialty": "Skills"
+    },
+    {
+      "id": "180",
+      "name": "Flaaffy",
+      "type": "Electric",
+      "sleepType": "Snoozing",
+      "specialty": "Skills"
+    },
+    {
+      "id": "181",
+      "name": "Ampharos",
+      "type": "Electric",
+      "sleepType": "Snoozing",
+      "specialty": "Skills"
+    },
+    {
+      "id": "185",
+      "name": "Sudowoodo",
+      "type": "Rock",
+      "sleepType": "Slumbering",
+      "specialty": "Skills"
+    },
+    {
+      "id": "194",
+      "name": "Wooper",
+      "type": "Water",
+      "sleepType": "Slumbering",
+      "specialty": "Ingredients"
+    },
+    {
+      "id": "194-paldeanwooper",
+      "name": "Paldean Wooper",
+      "type": "Poison",
+      "sleepType": "Dozing",
+      "specialty": "Ingredients"
+    },
+    {
+      "id": "195",
+      "name": "Quagsire",
+      "type": "Water",
+      "sleepType": "Slumbering",
+      "specialty": "Ingredients"
+    },
+    {
+      "id": "196",
+      "name": "Espeon",
+      "type": "Psychic",
+      "sleepType": "Snoozing",
+      "specialty": "Skills"
+    },
+    {
+      "id": "197",
+      "name": "Umbreon",
+      "type": "Dark",
+      "sleepType": "Dozing",
+      "specialty": "Skills"
+    },
+    {
+      "id": "199",
+      "name": "Slowking",
+      "type": "Water",
+      "sleepType": "Snoozing",
+      "specialty": "Skills"
+    },
+    {
+      "id": "202",
+      "name": "Wobbuffet",
+      "type": "Psychic",
+      "sleepType": "Snoozing",
+      "specialty": "Skills"
+    },
+    {
+      "id": "208",
+      "name": "Steelix",
+      "type": "Steel",
+      "sleepType": "Slumbering",
+      "specialty": "Berries"
+    },
+    {
+      "id": "214",
+      "name": "Heracross",
+      "type": "Bug",
+      "sleepType": "Dozing",
+      "specialty": "Skills"
+    },
+    {
+      "id": "215",
+      "name": "Sneasel",
+      "type": "Dark",
+      "sleepType": "Dozing",
+      "specialty": "Berries"
+    },
+    {
+      "id": "225",
+      "name": "Delibird",
+      "type": "Flying",
+      "sleepType": "Dozing",
+      "specialty": "Ingredients"
+    },
+    {
+      "id": "228",
+      "name": "Houndour",
+      "type": "Dark",
+      "sleepType": "Dozing",
+      "specialty": "Berries"
+    },
+    {
+      "id": "229",
+      "name": "Houndoom",
+      "type": "Dark",
+      "sleepType": "Dozing",
+      "specialty": "Berries"
+    },
+    {
+      "id": "243",
+      "name": "Raikou",
+      "type": "Electric",
+      "sleepType": "Snoozing",
+      "specialty": "Skills"
+    },
+    {
+      "id": "244",
+      "name": "Entei",
+      "type": "Fire",
+      "sleepType": "Snoozing",
+      "specialty": "Skills"
+    },
+    {
+      "id": "245",
+      "name": "Suicune",
+      "type": "Water",
+      "sleepType": "Slumbering",
+      "specialty": "Skills"
+    },
+    {
+      "id": "246",
+      "name": "Larvitar",
+      "type": "Rock",
+      "sleepType": "Slumbering",
+      "specialty": "Ingredients"
+    },
+    {
+      "id": "247",
+      "name": "Pupitar",
+      "type": "Rock",
+      "sleepType": "Slumbering",
+      "specialty": "Ingredients"
+    },
+    {
+      "id": "248",
+      "name": "Tyranitar",
+      "type": "Dark",
+      "sleepType": "Dozing",
+      "specialty": "Ingredients"
+    },
+    {
+      "id": "280",
+      "name": "Ralts",
+      "type": "Psychic",
+      "sleepType": "Snoozing",
+      "specialty": "Skills"
+    },
+    {
+      "id": "281",
+      "name": "Kirlia",
+      "type": "Psychic",
+      "sleepType": "Snoozing",
+      "specialty": "Skills"
+    },
+    {
+      "id": "282",
+      "name": "Gardevoir",
+      "type": "Psychic",
+      "sleepType": "Snoozing",
+      "specialty": "Skills"
+    },
+    {
+      "id": "287",
+      "name": "Slakoth",
+      "type": "Normal",
+      "sleepType": "Snoozing",
+      "specialty": "Berries"
+    },
+    {
+      "id": "288",
+      "name": "Vigoroth",
+      "type": "Normal",
+      "sleepType": "Dozing",
+      "specialty": "Berries"
+    },
+    {
+      "id": "289",
+      "name": "Slaking",
+      "type": "Normal",
+      "sleepType": "Snoozing",
+      "specialty": "Berries"
+    },
+    {
+      "id": "302",
+      "name": "Sableye",
+      "type": "Dark",
+      "sleepType": "Dozing",
+      "specialty": "Skills"
+    },
+    {
+      "id": "304",
+      "name": "Aron",
+      "type": "Steel",
+      "sleepType": "Slumbering",
+      "specialty": "Ingredients"
+    },
+    {
+      "id": "305",
+      "name": "Lairon",
+      "type": "Steel",
+      "sleepType": "Slumbering",
+      "specialty": "Ingredients"
+    },
+    {
+      "id": "306",
+      "name": "Aggron",
+      "type": "Steel",
+      "sleepType": "Slumbering",
+      "specialty": "Ingredients"
+    },
+    {
+      "id": "316",
+      "name": "Gulpin",
+      "type": "Poison",
+      "sleepType": "Dozing",
+      "specialty": "Skills"
+    },
+    {
+      "id": "317",
+      "name": "Swalot",
+      "type": "Poison",
+      "sleepType": "Dozing",
+      "specialty": "Skills"
+    },
+    {
+      "id": "333",
+      "name": "Swablu",
+      "type": "Flying",
+      "sleepType": "Slumbering",
+      "specialty": "Berries"
+    },
+    {
+      "id": "334",
+      "name": "Altaria",
+      "type": "Dragon",
+      "sleepType": "Dozing",
+      "specialty": "Berries"
+    },
+    {
+      "id": "353",
+      "name": "Shuppet",
+      "type": "Ghost",
+      "sleepType": "Dozing",
+      "specialty": "Berries"
+    },
+    {
+      "id": "354",
+      "name": "Banette",
+      "type": "Ghost",
+      "sleepType": "Dozing",
+      "specialty": "Berries"
+    },
+    {
+      "id": "359",
+      "name": "Absol",
+      "type": "Dark",
+      "sleepType": "Dozing",
+      "specialty": "Ingredients"
+    },
+    {
+      "id": "360",
+      "name": "Wynaut",
+      "type": "Psychic",
+      "sleepType": "Slumbering",
+      "specialty": "Skills"
+    },
+    {
+      "id": "363",
+      "name": "Spheal",
+      "type": "Ice",
+      "sleepType": "Slumbering",
+      "specialty": "Berries"
+    },
+    {
+      "id": "364",
+      "name": "Sealeo",
+      "type": "Ice",
+      "sleepType": "Slumbering",
+      "specialty": "Berries"
+    },
+    {
+      "id": "365",
+      "name": "Walrein",
+      "type": "Ice",
+      "sleepType": "Slumbering",
+      "specialty": "Berries"
+    },
+    {
+      "id": "403",
+      "name": "Shinx",
+      "type": "Electric",
+      "sleepType": "Snoozing",
+      "specialty": "Ingredients"
+    },
+    {
+      "id": "404",
+      "name": "Luxio",
+      "type": "Electric",
+      "sleepType": "Snoozing",
+      "specialty": "Ingredients"
+    },
+    {
+      "id": "405",
+      "name": "Luxray",
+      "type": "Electric",
+      "sleepType": "Snoozing",
+      "specialty": "Ingredients"
+    },
+    {
+      "id": "425",
+      "name": "Drifloon",
+      "type": "Ghost",
+      "sleepType": "Dozing",
+      "specialty": "Skills"
+    },
+    {
+      "id": "426",
+      "name": "Drifblim",
+      "type": "Ghost",
+      "sleepType": "Dozing",
+      "specialty": "Skills"
+    },
+    {
+      "id": "438",
+      "name": "Bonsly",
+      "type": "Rock",
+      "sleepType": "Slumbering",
+      "specialty": "Skills"
+    },
+    {
+      "id": "439",
+      "name": "Mime Jr.",
+      "type": "Psychic",
+      "sleepType": "Slumbering",
+      "specialty": "Ingredients"
+    },
+    {
+      "id": "447",
+      "name": "Riolu",
+      "type": "Fighting",
+      "sleepType": "Slumbering",
+      "specialty": "Skills"
+    },
+    {
+      "id": "448",
+      "name": "Lucario",
+      "type": "Fighting",
+      "sleepType": "Slumbering",
+      "specialty": "Skills"
+    },
+    {
+      "id": "453",
+      "name": "Croagunk",
+      "type": "Poison",
+      "sleepType": "Dozing",
+      "specialty": "Ingredients"
+    },
+    {
+      "id": "454",
+      "name": "Toxicroak",
+      "type": "Poison",
+      "sleepType": "Dozing",
+      "specialty": "Ingredients"
+    },
+    {
+      "id": "459",
+      "name": "Snover",
+      "type": "Ice",
+      "sleepType": "Slumbering",
+      "specialty": "Ingredients"
+    },
+    {
+      "id": "460",
+      "name": "Abomasnow",
+      "type": "Ice",
+      "sleepType": "Slumbering",
+      "specialty": "Ingredients"
+    },
+    {
+      "id": "461",
+      "name": "Weavile",
+      "type": "Dark",
+      "sleepType": "Dozing",
+      "specialty": "Berries"
+    },
+    {
+      "id": "462",
+      "name": "Magnezone",
+      "type": "Steel",
+      "sleepType": "Slumbering",
+      "specialty": "Skills"
+    },
+    {
+      "id": "468",
+      "name": "Togekiss",
+      "type": "Fairy",
+      "sleepType": "Snoozing",
+      "specialty": "Skills"
+    },
+    {
+      "id": "470",
+      "name": "Leafeon",
+      "type": "Grass",
+      "sleepType": "Dozing",
+      "specialty": "Skills"
+    },
+    {
+      "id": "471",
+      "name": "Glaceon",
+      "type": "Ice",
+      "sleepType": "Slumbering",
+      "specialty": "Skills"
+    },
+    {
+      "id": "475",
+      "name": "Gallade",
+      "type": "Fighting",
+      "sleepType": "Slumbering",
+      "specialty": "Skills"
+    },
+    {
+      "id": "627",
+      "name": "Rufflet",
+      "type": "Flying",
+      "sleepType": "Slumbering",
+      "specialty": "Skills"
+    },
+    {
+      "id": "628",
+      "name": "Braviary",
+      "type": "Flying",
+      "sleepType": "Slumbering",
+      "specialty": "Skills"
+    },
+    {
+      "id": "700",
+      "name": "Sylveon",
+      "type": "Fairy",
+      "sleepType": "Snoozing",
+      "specialty": "Skills"
+    },
+    {
+      "id": "702",
+      "name": "Dedenne",
+      "type": "Electric",
+      "sleepType": "Snoozing",
+      "specialty": "Skills"
+    },
+    {
+      "id": "736",
+      "name": "Grubbin",
+      "type": "Bug",
+      "sleepType": "Dozing",
+      "specialty": "Ingredients"
+    },
+    {
+      "id": "737",
+      "name": "Charjabug",
+      "type": "Bug",
+      "sleepType": "Dozing",
+      "specialty": "Ingredients"
+    },
+    {
+      "id": "738",
+      "name": "Vikavolt",
+      "type": "Bug",
+      "sleepType": "Dozing",
+      "specialty": "Ingredients"
+    },
+    {
+      "id": "759",
+      "name": "Stufful",
+      "type": "Fighting",
+      "sleepType": "Slumbering",
+      "specialty": "Ingredients"
+    },
+    {
+      "id": "760",
+      "name": "Bewear",
+      "type": "Fighting",
+      "sleepType": "Slumbering",
+      "specialty": "Ingredients"
+    },
+    {
+      "id": "764",
+      "name": "Comfey",
+      "type": "Fairy",
+      "sleepType": "Snoozing",
+      "specialty": "Ingredients"
+    },
+    {
+      "id": "778",
+      "name": "Mimikyu",
+      "type": "Ghost",
+      "sleepType": "Dozing",
+      "specialty": "Skills"
+    },
+    {
+      "id": "845",
+      "name": "Cramorant",
+      "type": "Flying",
+      "sleepType": "Slumbering",
+      "specialty": "Ingredients"
+    },
+    {
+      "id": "906",
+      "name": "Sprigatito",
+      "type": "Grass",
+      "sleepType": "Dozing",
+      "specialty": "Ingredients"
+    },
+    {
+      "id": "907",
+      "name": "Floragato",
+      "type": "Grass",
+      "sleepType": "Dozing",
+      "specialty": "Ingredients"
+    },
+    {
+      "id": "908",
+      "name": "Meowscarada",
+      "type": "Dark",
+      "sleepType": "Dozing",
+      "specialty": "Ingredients"
+    },
+    {
+      "id": "909",
+      "name": "Fuecoco",
+      "type": "Fire",
+      "sleepType": "Snoozing",
+      "specialty": "Ingredients"
+    },
+    {
+      "id": "910",
+      "name": "Crocalor",
+      "type": "Fire",
+      "sleepType": "Snoozing",
+      "specialty": "Ingredients"
+    },
+    {
+      "id": "911",
+      "name": "Skeledirge",
+      "type": "Ghost",
+      "sleepType": "Dozing",
+      "specialty": "Ingredients"
+    },
+    {
+      "id": "912",
+      "name": "Quaxly",
+      "type": "Water",
+      "sleepType": "Slumbering",
+      "specialty": "Ingredients"
+    },
+    {
+      "id": "913",
+      "name": "Quaxwell",
+      "type": "Water",
+      "sleepType": "Slumbering",
+      "specialty": "Ingredients"
+    },
+    {
+      "id": "914",
+      "name": "Quaquaval",
+      "type": "Fighting",
+      "sleepType": "Slumbering",
+      "specialty": "Ingredients"
+    },
+    {
+      "id": "921",
+      "name": "Pawmi",
+      "type": "Electric",
+      "sleepType": "Snoozing",
+      "specialty": "Skills"
+    },
+    {
+      "id": "922",
+      "name": "Pawmo",
+      "type": "Electric",
+      "sleepType": "Snoozing",
+      "specialty": "Skills"
+    },
+    {
+      "id": "923",
+      "name": "Pawmot",
+      "type": "Electric",
+      "sleepType": "Snoozing",
+      "specialty": "Skills"
+    },
+    {
+      "id": "980",
+      "name": "Clodsire",
+      "type": "Poison",
+      "sleepType": "Dozing",
+      "specialty": "Ingredients"
+    }
+  ]
+}

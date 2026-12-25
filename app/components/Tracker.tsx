@@ -6,10 +6,12 @@ import { useCollectionFilters, type Completion, type SleepFilter } from '../lib/
 import { PokemonIdentity, RankBadge, SleepBadge, StyleStars } from './PokemonCard';
 import { BackupControls } from './BackupControls';
 import { useNavigation } from '../lib/useNavigation';
+import { useRowRemovalDelay } from '../lib/useRowRemovalDelay';
 import { encounterComparator, type EncounterSort, type SortDirection } from '../lib/encounter-sort.mjs';
 const views = { dex: 'Dex', sleepdex: 'SleepDex', missingdex: 'MissingDex' } as const;
 const number = new Intl.NumberFormat('en-US');
 const matches = (name: string, search: string) => name.toLowerCase().includes(search.trim().toLowerCase());
+const matchesCompletion = (completion: Completion, complete: boolean) => completion === 'all' || (completion === 'complete' ? complete : !complete);
 function ProgressBar({ count, total, label }: { count: number; total: number; label: string }) {
   return <div className="progress-summary"><div className="progress-label"><span>{label}</span><strong>{number.format(count)} <span>/ {number.format(total)}</span></strong></div><progress value={count} max={total || 1} aria-label={label} /><small>{(total ? count / total * 100 : 0).toFixed(1)}% complete</small></div>;
 }
@@ -23,9 +25,14 @@ function Filters({ search, setSearch, sleep, setSleep, completion, setCompletion
 function Collection({ progress, dex }: { progress: Progress; dex: boolean }) {
   const [search, setSearch] = useState('');
   const { sleep, setSleep, completion, setCompletion } = useCollectionFilters(dex ? 'Dex' : 'SleepDex');
-  const rows = collectionRows(dex).filter(({ pokemon, styles }) => {
+  const { isRetained, setRetained } = useRowRemovalDelay(JSON.stringify([search, sleep, completion]));
+  function updateRow(key: string, complete: boolean, update: () => void) {
+    setRetained(key, !matchesCompletion(completion, complete));
+    update();
+  }
+  const rows = collectionRows(dex).filter(({ key, pokemon, styles }) => {
     const complete = dex ? !!progress.caught[pokemon.id] : styles.every(style => progress.discovered[style.id]);
-    return matches(`${pokemon.name} ${styles.map(style => style.label ?? '').join(' ')}`, search) && (sleep === 'all' || pokemon.sleepType === sleep) && (completion === 'all' || (completion === 'complete' ? complete : !complete));
+    return matches(`${pokemon.name} ${styles.map(style => style.label ?? '').join(' ')}`, search) && (sleep === 'all' || pokemon.sleepType === sleep) && (matchesCompletion(completion, complete) || isRetained(key));
   });
   return <>
     <div className="section-heading"><div><h2>{dex ? 'Pokémon collection' : 'Sleep Style Dex'}</h2><p>{dex ? 'Mark every Pokémon you have obtained.' : 'Record each sleep style you have discovered.'}</p></div><span className="result-count">{new Set(rows.map(row => row.pokemon.id)).size} Pokémon</span></div>
@@ -33,9 +40,10 @@ function Collection({ progress, dex }: { progress: Progress; dex: boolean }) {
     <div className="table-wrap"><table className={`collection-table ${dex ? 'dex-table' : 'sleepdex-table'}`}><thead><tr><th>Pokémon</th>{dex ? <th>Sleep type</th> : <><th>Sleep styles</th><th>Progress</th><th>Sleep type</th></>}<th>{dex ? 'Caught' : 'All styles'}</th></tr></thead><tbody>
     {rows.map(({ key, pokemon, styles, transformed }) => {
       const count = styles.filter(style => progress.discovered[style.id]).length;
+      const complete = dex ? !!progress.caught[pokemon.id] : count === styles.length;
       return <tr key={key}><td><PokemonIdentity pokemon={pokemon} /></td>
-        {!dex && <><td><div className="style-buttons">{styles.map(style => <button key={style.id} type="button" aria-pressed={!!progress.discovered[style.id]} aria-label={`${pokemon.name} ${styleName(style)}`} className={`style-button ${progress.discovered[style.id] ? 'selected' : ''}`} onClick={() => toggleStyle(style.id)}><StyleStars style={style} showLabel={!transformed} /></button>)}</div></td><td className="numeric">{count}/{styles.length}</td></>}
-        <td><SleepBadge type={pokemon.sleepType} /></td><td className="check-cell"><input type="checkbox" aria-label={dex ? `${pokemon.name} caught` : `All ${pokemon.name} styles`} checked={dex ? !!progress.caught[pokemon.id] : count === styles.length} onChange={() => dex ? toggleCaught(pokemon.id) : setStyles(styles.map(s => s.id), count !== styles.length)} /></td></tr>;
+        {!dex && <><td><div className="style-buttons">{styles.map(style => <button key={style.id} type="button" aria-pressed={!!progress.discovered[style.id]} aria-label={`${pokemon.name} ${styleName(style)}`} className={`style-button ${progress.discovered[style.id] ? 'selected' : ''}`} onClick={() => updateRow(key, count + (progress.discovered[style.id] ? -1 : 1) === styles.length, () => toggleStyle(style.id))}><StyleStars style={style} showLabel={!transformed} /></button>)}</div></td><td className="numeric">{count}/{styles.length}</td></>}
+        <td><SleepBadge type={pokemon.sleepType} /></td><td className="check-cell"><input type="checkbox" aria-label={dex ? `${pokemon.name} caught` : `All ${pokemon.name} styles`} checked={complete} onChange={() => updateRow(key, !complete, () => dex ? toggleCaught(pokemon.id) : setStyles(styles.map(s => s.id), !complete))} /></td></tr>;
     })}
     </tbody></table>{!rows.length && <p className="empty-state">No Pokémon match these filters.</p>}</div>
   </>;
@@ -49,6 +57,7 @@ function MissingDex({ progress, islandId, setIslandId }: { progress: Progress; i
   const [search, setSearch] = useState('');
   const [sort, setSort] = useState<EncounterSort>('dex');
   const [direction, setDirection] = useState<SortDirection>('ascending');
+  const { isRetained, setRetained } = useRowRemovalDelay(JSON.stringify([islandId, search, sleep]));
   function selectSort(column: EncounterSort) {
     setSort(column);
     setDirection('ascending');
@@ -67,7 +76,7 @@ function MissingDex({ progress, islandId, setIslandId }: { progress: Progress; i
   const rows = (encountersByIsland.get(islandId) ?? []).flatMap(encounter => {
     const style = styleById.get(encounter.styleId)!;
     const pokemon = pokemonById.get(style.pokemonId)!;
-    if (progress.discovered[style.id] || (sleep !== 'all' && style.sleepType !== sleep) || !matches(`${pokemon.name} ${style.label ?? ''}`, search)) return [];
+    if ((progress.discovered[style.id] && !isRetained(style.id)) || (sleep !== 'all' && style.sleepType !== sleep) || !matches(`${pokemon.name} ${style.label ?? ''}`, search)) return [];
     return [{ encounter, style, pokemon }];
   }).sort(encounterComparator(sort, direction, pokemonDexOrder));
   return <>
@@ -78,7 +87,7 @@ function MissingDex({ progress, islandId, setIslandId }: { progress: Progress; i
     <section className="island-detail" id="island-detail"><div className="section-heading"><div><h2>{selected.island.name}</h2><p>{selected.discovered} of {selected.available} island styles discovered</p></div><span className="result-count">{selected.total} missing</span></div>
     <div className="sleep-tabs" role="group" aria-label="Filter by sleep type">{(['all', ...sleepTypes] as const).map((type, i) => <button key={type} className={sleep === type ? 'active' : ''} aria-pressed={sleep === type} onClick={() => setSleep(type)}>{type === 'all' ? 'All types' : type}<span>{i === 0 ? selected.total : selected.counts[i-1]}</span></button>)}</div>
     <div className="filters"><label className="search-field"><span>Search Pokémon</span><input type="search" value={search} onChange={e => setSearch(e.target.value)} placeholder="Search by name…" /></label><label><span>Sort by</span><select value={sort} onChange={e => selectSort(e.target.value as EncounterSort)}><option value="dex">Pokémon (Pokédex order)</option><option value="power">Drowsy power</option><option value="rank">Snorlax rank</option><option value="sleep">Sleep type</option></select></label></div>
-    <div className="table-wrap"><table className="encounter-table"><thead><tr><SortHeader label="Pokémon" column="dex" {...{sort, direction}} onSort={toggleSort} /><th>Sleep style</th><SortHeader label="Snorlax rank" column="rank" {...{sort, direction}} onSort={toggleSort} /><SortHeader label="Drowsy power" column="power" {...{sort, direction}} onSort={toggleSort} className="power-cell" /><SortHeader label="Sleep type" column="sleep" {...{sort, direction}} onSort={toggleSort} /><th>Discovered</th></tr></thead><tbody>{rows.map(({ encounter, style, pokemon }) => <tr key={style.id}><td><PokemonIdentity pokemon={pokemon} /></td><td className="style-name"><StyleStars style={style} />{encounter.eventId && <small className="event-label" title={catalog.events.find(event => event.id === encounter.eventId)?.name}>Event</small>}</td><td><RankBadge rank={encounter.rank} /></td><td className="numeric power-cell">{encounter.drowsyPower === null ? <span title="Drowsy power not verified">—</span> : encounter.drowsyPowerEstimated ? <span className="power-estimate" title="Approximate drowsy power from RaenonX; may be rounded or unsettled">≈ {number.format(encounter.drowsyPower)}</span> : number.format(encounter.drowsyPower)}</td><td><SleepBadge type={style.sleepType} /></td><td className="check-cell"><input type="checkbox" aria-label={`Mark ${pokemon.name} ${styleName(style)} discovered`} checked={false} onChange={() => toggleStyle(style.id)} /></td></tr>)}</tbody></table>{!rows.length && <p className="empty-state">No missing styles match your filters.</p>}</div>
+    <div className="table-wrap"><table className="encounter-table"><thead><tr><SortHeader label="Pokémon" column="dex" {...{sort, direction}} onSort={toggleSort} /><th>Sleep style</th><SortHeader label="Snorlax rank" column="rank" {...{sort, direction}} onSort={toggleSort} /><SortHeader label="Drowsy power" column="power" {...{sort, direction}} onSort={toggleSort} className="power-cell" /><SortHeader label="Sleep type" column="sleep" {...{sort, direction}} onSort={toggleSort} /><th>Discovered</th></tr></thead><tbody>{rows.map(({ encounter, style, pokemon }) => <tr key={style.id}><td><PokemonIdentity pokemon={pokemon} /></td><td className="style-name"><StyleStars style={style} />{encounter.eventId && <small className="event-label" title={catalog.events.find(event => event.id === encounter.eventId)?.name}>Event</small>}</td><td><RankBadge rank={encounter.rank} /></td><td className="numeric power-cell">{encounter.drowsyPower === null ? <span title="Drowsy power not verified">—</span> : encounter.drowsyPowerEstimated ? <span className="power-estimate" title="Approximate drowsy power from RaenonX; may be rounded or unsettled">≈ {number.format(encounter.drowsyPower)}</span> : number.format(encounter.drowsyPower)}</td><td><SleepBadge type={style.sleepType} /></td><td className="check-cell"><input type="checkbox" aria-label={`Mark ${pokemon.name} ${styleName(style)} discovered`} checked={!!progress.discovered[style.id]} onChange={e => { setRetained(style.id, e.target.checked); toggleStyle(style.id); }} /></td></tr>)}</tbody></table>{!rows.length && <p className="empty-state">No missing styles match your filters.</p>}</div>
     </section>
   </>;
 }

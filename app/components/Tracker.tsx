@@ -1,5 +1,5 @@
 'use client';
-import { useMemo, useState } from 'react';
+import { useMemo, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { catalog, collectionRows, encountersByIsland, pokemonById, pokemonDexOrder, sleepTypes, styleById, styleName, type SleepType } from '../lib/catalog';
 import { setStyles, toggleCaught, toggleStyle, useProgress, type Progress } from '../lib/progress';
 import { useCollectionFilters, type Completion, type SleepFilter } from '../lib/filters';
@@ -12,8 +12,8 @@ const views = { dex: 'Dex', sleepdex: 'SleepDex', missingdex: 'MissingDex' } as 
 const number = new Intl.NumberFormat('en-US');
 const matches = (name: string, search: string) => name.toLowerCase().includes(search.trim().toLowerCase());
 const matchesCompletion = (completion: Completion, complete: boolean) => completion === 'all' || (completion === 'complete' ? complete : !complete);
-function ProgressBar({ count, total, label }: { count: number; total: number; label: string }) {
-  return <div className="progress-summary"><div className="progress-label"><span>{label}</span><strong>{number.format(count)} <span>/ {number.format(total)}</span></strong></div><progress value={count} max={total || 1} aria-label={label} /><small>{(total ? count / total * 100 : 0).toFixed(1)}% complete</small></div>;
+function ProgressBar({ count, total, label }: { count: number | null; total: number; label: string }) {
+  return <div className="progress-summary"><div className="progress-label"><span>{label}</span><strong>{count === null ? '—' : number.format(count)} <span>/ {number.format(total)}</span></strong></div><progress value={count ?? undefined} max={total || 1} aria-label={label} /><small>{count === null ? 'Loading progress…' : `${(total ? count / total * 100 : 0).toFixed(1)}% complete`}</small></div>;
 }
 function Filters({ search, setSearch, sleep, setSleep, completion, setCompletion, dex = false }: { search: string; setSearch: (v: string) => void; sleep: SleepFilter; setSleep: (v: SleepFilter) => void; completion: Completion; setCompletion: (v: Completion) => void; dex?: boolean }) {
   return <div className="filters">
@@ -91,16 +91,33 @@ function MissingDex({ progress, islandId, setIslandId }: { progress: Progress; i
     </section>
   </>;
 }
-export default function Tracker() {
+function TrackerShell({ progress, children }: { progress: Progress | null; children: ReactNode }) {
+  const caughtCount = progress ? catalog.pokemon.filter(p => progress.caught[p.id]).length : null;
+  const discoveredCount = progress ? catalog.styles.filter(s => progress.discovered[s.id]).length : null;
+  return <main className="app-shell" aria-busy={progress === null}><header className="app-header"><div className="brand-icon" aria-hidden="true">☾</div><div><h1>Pokémon Sleep Tracker</h1><p>Your collection and research progress</p></div>{progress && <BackupControls progress={progress} />}</header>
+    <div className="overview"><ProgressBar label="Pokémon caught" count={caughtCount} total={catalog.pokemon.length} /><ProgressBar label="Sleep styles discovered" count={discoveredCount} total={catalog.styles.length} /></div>
+    {children}
+    <footer>Progress saved in this browser. <a href={catalog.sourceUrl} target="_blank" rel="noreferrer">Encounter data: Sleep Style Dex Plus+</a> · <a href="https://pks.raenonx.cc/en/sleepdex/lookup" target="_blank" rel="noreferrer">Additional drowsy power data: RaenonX Pokémon Sleep Wiki</a></footer>
+  </main>;
+}
+
+function LoadedTracker() {
   const { tab, island, navigate } = useNavigation();
   const view = views[tab];
   const progress = useProgress();
-  const caughtCount = catalog.pokemon.filter(p => progress.caught[p.id]).length;
-  const discoveredCount = catalog.styles.filter(s => progress.discovered[s.id]).length;
-  return <main className="app-shell"><header className="app-header"><div className="brand-icon" aria-hidden="true">☾</div><div><h1>Pokémon Sleep Tracker</h1><p>Your collection and research progress</p></div><BackupControls progress={progress} /></header>
-    <div className="overview"><ProgressBar label="Pokémon caught" count={caughtCount} total={catalog.pokemon.length} /><ProgressBar label="Sleep styles discovered" count={discoveredCount} total={catalog.styles.length} /></div>
+  return <TrackerShell progress={progress}>
     <nav className="navigation" aria-label="Tracker views">{(Object.keys(views) as (keyof typeof views)[]).map(item => <button key={item} aria-current={tab === item ? 'page' : undefined} onClick={() => navigate({ tab: item })}>{views[item]}</button>)}</nav>
     <div className="view-panel">{view === 'MissingDex' ? <MissingDex progress={progress} islandId={island} setIslandId={id => navigate({ island: id })} /> : <Collection key={view} progress={progress} dex={view === 'Dex'} />}</div>
-    <footer>Progress saved in this browser. <a href={catalog.sourceUrl} target="_blank" rel="noreferrer">Encounter data: Sleep Style Dex Plus+</a> · <a href="https://pks.raenonx.cc/en/sleepdex/lookup" target="_blank" rel="noreferrer">Additional drowsy power data: RaenonX Pokémon Sleep Wiki</a></footer>
-  </main>;
+  </TrackerShell>;
+}
+
+const subscribeToHydration = () => () => {};
+const getClientSnapshot = () => true;
+const getServerSnapshot = () => false;
+
+export default function Tracker() {
+  // Mount the saved-state hooks together on the client so their first render
+  // reads local storage instead of the default server snapshots.
+  const ready = useSyncExternalStore(subscribeToHydration, getClientSnapshot, getServerSnapshot);
+  return ready ? <LoadedTracker /> : <TrackerShell progress={null}><p className="empty-state" role="status">Loading your tracker…</p></TrackerShell>;
 }

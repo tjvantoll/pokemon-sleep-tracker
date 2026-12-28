@@ -1,4 +1,4 @@
-# Pokémon Sleep Tracker
+# MoonDex – Checklists and Trackers for Pokémon Sleep
 
 A companion app for Pokémon Sleep that helps you complete your Pokémon collection and Sleep Style Dex, and decide which research island to visit next.
 

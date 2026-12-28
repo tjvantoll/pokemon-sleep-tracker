@@ -25,7 +25,7 @@ export function serializeBackup(progress) {
 /** @param {string} contents @returns {Progress} */
 export function parseBackup(contents) {
   const data = JSON.parse(contents);
-  if (!isRecord(data)) throw new Error('This is not a Pokémon Sleep Tracker backup.');
+  if (!isRecord(data)) throw new Error('This is not a MoonDex backup.');
   let progress = data;
   if ('format' in data || 'version' in data) {
     if (data.format !== FORMAT || data.version !== VERSION) throw new Error('This backup format or version is not supported.');

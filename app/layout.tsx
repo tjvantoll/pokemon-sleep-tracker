@@ -1,9 +1,9 @@
 import type { Metadata, Viewport } from 'next';
-import { siteDescription, siteName, siteThemeColor, siteUrl } from './lib/site';
+import { siteDescription, siteName, siteShareImage, siteThemeColor, siteTitle, siteUrl } from './lib/site';
+import SiteFooter from './components/SiteFooter';
 import './globals.css';
 
-const title = siteName;
-const shareImage = { url: '/brand/share.png', width: 1200, height: 630, alt: 'Pokémon Sleep Tracker – track your Pokémon and sleep styles, and find missing discoveries by research island.' };
+const title = siteTitle;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -18,13 +18,13 @@ export const metadata: Metadata = {
     title,
     description: siteDescription,
     locale: 'en_US',
-    images: [shareImage],
+    images: [siteShareImage],
   },
   twitter: {
     card: 'summary_large_image',
     title,
     description: siteDescription,
-    images: [shareImage],
+    images: [siteShareImage],
   },
   appleWebApp: {
     capable: true,
@@ -40,5 +40,5 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   // Browser extensions such as LastPass can inject attributes before hydration.
-  return <html lang="en" suppressHydrationWarning><body>{children}</body></html>;
+  return <html lang="en" suppressHydrationWarning><body>{children}<SiteFooter /></body></html>;
 }

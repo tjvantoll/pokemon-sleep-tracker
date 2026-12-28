@@ -8,6 +8,7 @@ import { BackupControls } from './BackupControls';
 import { useNavigation } from '../lib/useNavigation';
 import { useRowRemovalDelay } from '../lib/useRowRemovalDelay';
 import { encounterComparator, type EncounterSort, type SortDirection } from '../lib/encounter-sort.mjs';
+import { siteName, siteSubtitle } from '../lib/site';
 const views = { dex: 'Dex', sleepdex: 'SleepDex', missingdex: 'MissingDex' } as const;
 const number = new Intl.NumberFormat('en-US');
 const matches = (name: string, search: string) => name.toLowerCase().includes(search.trim().toLowerCase());
@@ -96,10 +97,9 @@ function MissingDex({ progress, islandId, setIslandId }: { progress: Progress; i
 function TrackerShell({ progress, children }: { progress: Progress | null; children: ReactNode }) {
   const caughtCount = progress ? catalog.pokemon.filter(p => progress.caught[p.id]).length : null;
   const discoveredCount = progress ? catalog.styles.filter(s => progress.discovered[s.id]).length : null;
-  return <main className="app-shell" aria-busy={progress === null}><header className="app-header"><div className="brand-icon" aria-hidden="true">☾</div><div><h1>Pokémon Sleep Tracker</h1><p>Your collection and research progress</p></div>{progress && <BackupControls progress={progress} />}</header>
+  return <main className="app-shell" aria-busy={progress === null}><header className="app-header"><div className="brand-icon" aria-hidden="true">☾</div><div className="brand-copy"><h1>{siteName}</h1><p>{siteSubtitle}</p></div>{progress && <BackupControls progress={progress} />}</header>
     <div className="overview"><ProgressBar label="Pokémon caught" count={caughtCount} total={catalog.pokemon.length} /><ProgressBar label="Sleep styles discovered" count={discoveredCount} total={catalog.styles.length} /></div>
     {children}
-    <footer>Progress saved in this browser. <a href={catalog.sourceUrl} target="_blank" rel="noreferrer">Encounter data: Sleep Style Dex Plus+</a> · <a href="https://pks.raenonx.cc/en/sleepdex/lookup" target="_blank" rel="noreferrer">Additional drowsy power data: RaenonX Pokémon Sleep Wiki</a></footer>
   </main>;
 }
 

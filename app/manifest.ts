@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     id: '/',
     name: siteName,
-    short_name: 'Sleep Tracker',
+    short_name: siteName,
     description: siteDescription,
     lang: 'en',
     start_url: '/',

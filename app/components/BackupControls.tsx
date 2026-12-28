@@ -14,7 +14,7 @@ export function BackupControls({ progress }: { progress: Progress }) {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `pokemon-sleep-tracker-${new Date().toISOString().slice(0, 10)}.json`;
+    link.download = `moondex-${new Date().toISOString().slice(0, 10)}.json`;
     document.body.appendChild(link);
     link.click();
     link.remove();
@@ -37,7 +37,7 @@ export function BackupControls({ progress }: { progress: Progress }) {
       setMessage(saved ? 'Progress imported.' : 'Progress imported for this session, but the browser could not save it.');
     } catch {
       setError(true);
-      setMessage('Unable to import this file. Choose a valid Pokémon Sleep Tracker JSON backup.');
+      setMessage('Unable to import this file. Choose a valid MoonDex JSON backup.');
     }
   }
 

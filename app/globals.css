@@ -14,7 +14,8 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
 .backup-buttons button:hover { background: #e9f3ee; }
 .backup-error { color: #a52a2a; }
 @media (max-width: 600px) { .backup-controls { width: 100%; margin-left: 0; justify-items: start; } }
-.brand-icon { display: grid; place-items: center; font-size: 34px; line-height: 1; width: 54px; height: 54px; border-radius: 17px; background: #dcece5; color: #287965; }
+.brand-icon { display: grid; place-items: center; flex-shrink: 0; font-size: 34px; line-height: 1; width: 54px; height: 54px; border-radius: 17px; background: #dcece5; color: #287965; }
+.brand-copy { flex: 1; min-width: 0; }
 h1 { font-size: clamp(22px, 3vw, 30px); line-height: 1.2; letter-spacing: -.035em; font-weight: 750; margin: 0; }
 h2 { font-size: 21px; font-weight: 700; letter-spacing: -.025em; margin: 0; }
 p { color: var(--muted); margin: 4px 0 0; }
@@ -69,8 +70,24 @@ input[type=checkbox] { width: 21px; height: 21px; accent-color: var(--accent); c
 .sleep-tabs button.active { background: #dcece5; color: #276e58; border-color: #add1be; }
 .sleep-tabs button span { font-size: 12px; font-variant-numeric: tabular-nums; }
 .empty-state { padding: 40px; text-align: center; }
-footer { font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
-footer a { color: var(--accent); text-decoration: underline; }
+.site-footer { max-width: 1200px; margin: 0 auto; padding: 0 24px 24px; }
+.about-page ~ .site-footer { max-width: 900px; }
+.footer-content { display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "brand note nav"; align-items: center; gap: 20px; padding: 24px 0 0; border-top: 1px solid var(--line); }
+.footer-brand { grid-area: brand; display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font-size: 17px; font-weight: 750; }
+.footer-brand span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; font-size: 25px; line-height: 1; background: #d0f1d8; color: #147a43; }
+.footer-note { grid-area: note; margin: 0; font-size: 13px; line-height: 1.5; }
+.footer-content nav { grid-area: nav; justify-self: end; }
+.footer-content nav a { color: var(--accent); font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
+.back-link { color: var(--accent); font-weight: 650; }
+.back-link:hover { text-decoration: underline; }
+.about-page { max-width: 900px; }
+.about-page .back-link { display: inline-block; margin-bottom: 20px; }
+.about-content { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: clamp(18px, 4vw, 36px); }
+.about-content section + section { border-top: 1px solid var(--line); padding-top: 26px; margin-top: 26px; }
+.about-content h3 { font-size: 16px; font-weight: 700; margin: 22px 0 0; }
+.about-content p { color: var(--ink); line-height: 1.65; margin: 8px 0 0; }
+.about-content a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+@media (max-width: 600px) { .site-footer { padding: 0 12px 20px; } .footer-content { grid-template-columns: 1fr auto; grid-template-areas: "brand nav" "note note"; gap: 12px; padding-top: 20px; } }
 @media (max-width: 600px) { .app-shell { padding: 20px 12px; } .overview { gap: 8px; } .progress-summary { padding: 12px; } .progress-label { flex-direction: column; gap: 2px; } .navigation button { padding: 12px 14px; flex: 1; } th, td { padding: 10px; } .island-table td { padding: 5px 10px; } .section-heading { align-items: start; } .filters label { flex: 1; } .pokemon-identity { gap: 8px; } }
 
 /* Type, sleep and rank colors are shared across the three tracker views. */

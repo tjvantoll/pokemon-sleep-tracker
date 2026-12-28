@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   title,
   description: siteDescription,
   applicationName: siteName,
+  verification: { google: 'fn32mIaDxGCvThFxA0szZBW5NL3LdDEDoV-QdFbI8iI' },
   alternates: { canonical: '/' },
   openGraph: {
     type: 'website',

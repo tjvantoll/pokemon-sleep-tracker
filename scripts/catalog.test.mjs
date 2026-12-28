@@ -87,6 +87,16 @@ test('Holiday styles are listed on both Greengrass islands and marked as event e
   assert.deepEqual(holiday.filter(e => e.islandId === 'greengrass-ex' && e.styleId.startsWith('holiday-eevee:')).map(e => [e.styleId, e.rank]), [['holiday-eevee:1', 'Basic 1'], ['holiday-eevee:2', 'Basic 5']]);
 });
 
+test('Mew and Darkrai styles are marked as event-only encounters on every island', () => {
+  for (const island of catalog.islands) {
+    for (const [pokemonId, eventId] of [['mew', 'good-sleep-day'], ['darkrai', 'new-moon-day']]) {
+      const encounters = catalog.encounters.filter(e => e.islandId === island.id && e.styleId.startsWith(`${pokemonId}:`));
+      assert.equal(encounters.length, 3);
+      assert.ok(encounters.every(e => e.eventId === eventId));
+    }
+  }
+});
+
 
 test('navigation restores saved island preferences and shares only the tab in the URL', () => {
   const islandIds = catalog.islands.map(i => i.id);

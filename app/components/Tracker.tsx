@@ -70,7 +70,9 @@ function MissingDex({ progress, islandId, setIslandId }: { progress: Progress; i
     const available = encountersByIsland.get(island.id) ?? [];
     const missing = available.filter(e => !progress.discovered[e.styleId]);
     const counts = sleepTypes.map(type => missing.filter(e => styleById.get(e.styleId)?.sleepType === type).length);
-    return { island, counts, total: missing.length, available: available.length, discovered: available.filter(e => progress.discovered[e.styleId]).length };
+    const regular = available.filter(e => !e.eventId);
+    const regularDiscovered = regular.filter(e => progress.discovered[e.styleId]).length;
+    return { island, counts, total: missing.length, available: available.length, discovered: available.filter(e => progress.discovered[e.styleId]).length, regularAvailable: regular.length, regularDiscovered };
   }), [progress]);
   const selected = summaries.find(s => s.island.id === islandId)!;
   const rows = (encountersByIsland.get(islandId) ?? []).flatMap(encounter => {
@@ -81,8 +83,8 @@ function MissingDex({ progress, islandId, setIslandId }: { progress: Progress; i
   }).sort(encounterComparator(sort, direction, pokemonDexOrder));
   return <>
     <div className="section-heading"><div><h2>Where to research next</h2><p>Compare missing styles across every research area.</p></div></div>
-    <div className="table-wrap"><table className="island-table"><thead><tr><th>Research area</th>{sleepTypes.map(type => <th key={type}><SleepBadge type={type} /></th>)}<th>Total missing</th></tr></thead><tbody>
-      {summaries.map(({ island, counts, total }) => <tr key={island.id} className={island.id === islandId ? 'active-island' : ''} onClick={() => { if (island.id !== islandId) { setIslandId(island.id); setSleep('all'); } }}><td><button type="button" className="island-button" aria-pressed={island.id === islandId} aria-controls="island-detail">{island.name}</button></td>{counts.map((n, i) => <td key={i}>{n}</td>)}<td><strong>{total}</strong></td></tr>)}
+    <div className="table-wrap"><table className="island-table"><thead><tr><th>Research area</th>{sleepTypes.map(type => <th key={type}><SleepBadge type={type} /></th>)}<th>Total missing</th><th title="Excludes event-only encounters and rounds down to match the in-game display">Area Dex %</th></tr></thead><tbody>
+      {summaries.map(({ island, counts, total, regularAvailable, regularDiscovered }) => <tr key={island.id} className={island.id === islandId ? 'active-island' : ''} onClick={() => { if (island.id !== islandId) { setIslandId(island.id); setSleep('all'); } }}><td><button type="button" className="island-button" aria-pressed={island.id === islandId} aria-controls="island-detail">{island.name}</button></td>{counts.map((n, i) => <td key={i}>{n}</td>)}<td><strong>{total}</strong></td><td title={`${regularDiscovered} of ${regularAvailable} regular sleep styles discovered`}>{regularAvailable ? Math.floor(regularDiscovered * 100 / regularAvailable) : 0}%</td></tr>)}
     </tbody></table></div>
     <section className="island-detail" id="island-detail"><div className="section-heading"><div><h2>{selected.island.name}</h2><p>{selected.discovered} of {selected.available} island styles discovered</p></div><span className="result-count">{selected.total} missing</span></div>
     <div className="sleep-tabs" role="group" aria-label="Filter by sleep type">{(['all', ...sleepTypes] as const).map((type, i) => <button key={type} className={sleep === type ? 'active' : ''} aria-pressed={sleep === type} onClick={() => setSleep(type)}>{type === 'all' ? 'All types' : type}<span>{i === 0 ? selected.total : selected.counts[i-1]}</span></button>)}</div>
